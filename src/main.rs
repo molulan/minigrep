@@ -53,14 +53,11 @@ impl Config {
         };
         
         let ignore_case = match args.next() {
-            Some(arg) => 
-                if arg == String::from("1") {
-                    true
-                } else if arg == String::from("0") {
-                    false
-                } else {
-                    return Err("case_insensitive flag should be 1 or 0")
-                },
+            Some(arg) => match arg.as_str() {
+                "1" => true,
+                "0" => false,
+                _   => return Err("case_insensitive flag should be 1 or 0"),
+            },
             None => env::var("IGNORE_CASE").is_ok(),
         };
         
